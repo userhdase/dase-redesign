@@ -532,6 +532,45 @@ textarea {
   background: var(--paper);
 }
 
+/* Section edges: the previous background runs into the next section as the three logo bars */
+.hero + section,
+.page-hero + section,
+.section-mist + section,
+.section:not(.section-mist) + .section-mist,
+.section:not(.section-mist) + .cta {
+  --edge: var(--surface);
+  --edge-h: clamp(10px, 1.2vw, 16px);
+  position: relative;
+}
+
+.hero + section,
+.page-hero + section {
+  --edge: var(--rose-soft);
+}
+
+.section-mist + section {
+  --edge: var(--paper);
+}
+
+.hero + section::before,
+.page-hero + section::before,
+.section-mist + section::before,
+.section:not(.section-mist) + .section-mist::before,
+.section:not(.section-mist) + .cta::before {
+  --tail: color-mix(in srgb, var(--edge) 45%, transparent);
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--edge-h) * 3);
+  background:
+    linear-gradient(90deg, var(--edge) 0 85%, var(--tail) 85% 93%, transparent 93%) 0 0 / 100% var(--edge-h) no-repeat,
+    linear-gradient(90deg, var(--edge) 0 64%, var(--tail) 64% 74%, transparent 74%) 0 50% / 100% var(--edge-h) no-repeat,
+    linear-gradient(90deg, var(--edge) 0 38%, var(--tail) 38% 50%, transparent 50%) 0 100% / 100% var(--edge-h) no-repeat;
+  pointer-events: none;
+}
+
 .section-head {
   display: grid;
   gap: 1rem;
@@ -676,7 +715,7 @@ textarea {
 /* ---------- Clients ---------- */
 
 .clients {
-  padding: 2.75rem 0;
+  padding: 4rem 0 2.75rem;
   border-bottom: 1px solid var(--line);
 }
 
@@ -697,15 +736,36 @@ textarea {
 }
 
 .clients-logos {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 1.5rem;
+  --logo-gap: 3rem;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.clients-set {
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
+  gap: var(--logo-gap);
+  padding-right: var(--logo-gap);
+  animation: marquee 45s linear infinite;
+}
+
+.clients-logos:hover .clients-set {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .clients-logos img {
-  width: 100%;
-  max-height: 52px;
+  width: 120px;
+  height: 52px;
   object-fit: contain;
   mix-blend-mode: multiply;
   opacity: 0.85;
@@ -1710,11 +1770,6 @@ a.chip:hover {
     gap: 1.5rem;
   }
 
-  .clients-logos {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.5rem 2rem;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1841,8 +1896,12 @@ a.chip:hover {
   }
 
   .clients-logos {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
+    --logo-gap: 2rem;
+  }
+
+  .clients-logos img {
+    width: 96px;
+    height: 44px;
   }
 
   .solution-row {
@@ -1887,5 +1946,23 @@ a.chip:hover {
 
   .js .reveal:not(.is-visible) .step-track span {
     width: var(--w);
+  }
+
+  .clients-logos {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .clients-set {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    row-gap: 1.25rem;
+    padding-right: 0;
+    animation: none;
+  }
+
+  .clients-set[aria-hidden] {
+    display: none;
   }
 }
