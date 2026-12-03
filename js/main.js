@@ -52,6 +52,17 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
+  const ctas = document.querySelectorAll(".btn:not(.btn-outline)");
+  if ("IntersectionObserver" in window) {
+    const ctaIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle("is-active", entry.isIntersecting));
+      },
+      { threshold: 0.6 }
+    );
+    ctas.forEach((el) => ctaIo.observe(el));
+  }
+
   const form = document.querySelector("[data-contact-form]");
   if (form) {
     form.addEventListener("submit", (e) => {
