@@ -18,7 +18,11 @@
   }
 
   if (header) {
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      header.style.setProperty("--progress", max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }

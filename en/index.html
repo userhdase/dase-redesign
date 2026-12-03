@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/styles.css" />
-    <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();</script>
+    <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||"light"})();</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -72,16 +72,30 @@
         <div class="container clients-inner">
           <p class="clients-label">Trusted by</p>
           <div class="clients-logos">
-            <img src="../assets/clients/csob.png" alt="ČSOB" loading="lazy" />
-            <img src="../assets/clients/upc.png" alt="UPC" loading="lazy" />
-            <img src="../assets/clients/muziker.png" alt="Muziker" loading="lazy" />
-            <img src="../assets/clients/dedoles.png" alt="Dedoles" loading="lazy" />
-            <img src="../assets/clients/websupport.png" alt="Websupport" loading="lazy" />
-            <img src="../assets/clients/fitshaker.png" alt="Fitshaker" loading="lazy" />
-            <img src="../assets/clients/easy-diet.png" alt="Easy Diet" loading="lazy" />
-            <img src="../assets/clients/msg-life.png" alt="msg life" loading="lazy" />
-            <img src="../assets/clients/orodian.png" alt="Orodian" loading="lazy" />
-            <img src="../assets/clients/megaubytovanie.png" alt="Megaubytovanie" loading="lazy" />
+            <div class="clients-set">
+                <img src="../assets/clients/csob.png" alt="ČSOB" loading="lazy" />
+                <img src="../assets/clients/upc.png" alt="UPC" loading="lazy" />
+                <img src="../assets/clients/muziker.png" alt="Muziker" loading="lazy" />
+                <img src="../assets/clients/dedoles.png" alt="Dedoles" loading="lazy" />
+                <img src="../assets/clients/websupport.png" alt="Websupport" loading="lazy" />
+                <img src="../assets/clients/fitshaker.png" alt="Fitshaker" loading="lazy" />
+                <img src="../assets/clients/easy-diet.png" alt="Easy Diet" loading="lazy" />
+                <img src="../assets/clients/msg-life.png" alt="msg life" loading="lazy" />
+                <img src="../assets/clients/orodian.png" alt="Orodian" loading="lazy" />
+                <img src="../assets/clients/megaubytovanie.png" alt="Megaubytovanie" loading="lazy" />
+            </div>
+            <div class="clients-set" aria-hidden="true">
+                <img src="../assets/clients/csob.png" alt="" />
+                <img src="../assets/clients/upc.png" alt="" />
+                <img src="../assets/clients/muziker.png" alt="" />
+                <img src="../assets/clients/dedoles.png" alt="" />
+                <img src="../assets/clients/websupport.png" alt="" />
+                <img src="../assets/clients/fitshaker.png" alt="" />
+                <img src="../assets/clients/easy-diet.png" alt="" />
+                <img src="../assets/clients/msg-life.png" alt="" />
+                <img src="../assets/clients/orodian.png" alt="" />
+                <img src="../assets/clients/megaubytovanie.png" alt="" />
+            </div>
           </div>
         </div>
       </section>
