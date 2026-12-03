@@ -686,6 +686,7 @@ textarea {
   text-align: center;
   color: var(--rose);
   user-select: none;
+  pointer-events: none;
 }
 
 .hero-art img {
