@@ -1627,8 +1627,13 @@ a.chip:hover {
   overflow: hidden;
   background: var(--footer-bg);
   color: rgba(255, 255, 255, 0.72);
-  padding: clamp(3.5rem, 6vw, 5rem) 0 0;
+  padding: clamp(3.5rem, 6vw, 5rem) 0 2rem;
   font-size: 0.98rem;
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .site-footer::before {
@@ -1643,15 +1648,17 @@ a.chip:hover {
 
 .site-footer::after {
   content: "DASE";
-  display: block;
-  margin: 2.5rem 0 -0.2em;
+  position: absolute;
+  right: -0.04em;
+  bottom: -0.17em;
   font-family: var(--font-head);
   font-weight: 900;
-  font-size: clamp(7rem, 31vw, 30rem);
+  font-size: clamp(8rem, 24vw, 22rem);
   line-height: 0.8;
   letter-spacing: -0.02em;
-  text-align: center;
-  color: rgba(191, 204, 211, 0.12);
+  color: rgba(191, 204, 211, 0.07);
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 15%, transparent 90%);
   pointer-events: none;
   user-select: none;
 }
