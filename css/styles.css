@@ -356,60 +356,36 @@ textarea {
 /* ---------- Buttons ---------- */
 
 .btn {
-  --b: var(--rose);
-  --b-text: var(--white);
-  --bracket: var(--ink);
-  --arm: 16px;
-  --off: 7px;
-  --bw: 3px;
-  position: relative;
+  --solid: 14px;
+  --track: var(--rose-soft);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  min-height: 56px;
-  margin: var(--off);
-  padding: 0.85rem 2rem;
+  min-height: 58px;
+  padding: 0.85rem 1.9rem 0.85rem calc(var(--solid) + 1.4rem);
   border: 0;
   border-radius: 0;
-  background: var(--b);
-  color: var(--b-text);
+  background: linear-gradient(var(--rose), var(--rose)) left / var(--solid) 100% no-repeat, var(--track);
+  color: var(--ink);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 1.08rem;
   letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background-color 0.25s ease, background-size 0.4s var(--ease) 0.1s, color 0.3s ease 0.1s, transform 0.15s ease;
+  transition: background-size 0.5s var(--ease), color 0.3s ease 0.08s, transform 0.15s ease;
 }
 
-.btn::before,
-.btn::after {
-  content: "";
-  position: absolute;
-  top: calc(-1 * var(--off));
-  bottom: calc(-1 * var(--off));
-  width: var(--arm);
-  border: var(--bw) solid var(--bracket);
-  transition: width 0.4s var(--ease);
+.hero .btn,
+.page-hero .btn,
+.cta .btn {
+  --track: var(--surface);
 }
 
-.btn::before {
-  left: calc(-1 * var(--off));
-  border-right: 0;
-}
-
-.btn::after {
-  right: calc(-1 * var(--off));
-  border-left: 0;
-}
-
-.btn:hover {
-  background-color: var(--rose-dark);
-}
-
-.btn:hover::before,
-.btn:hover::after {
-  width: calc(50% + var(--off));
+.btn:hover,
+.btn:active {
+  background-size: 100% 100%, auto;
+  color: var(--white);
 }
 
 .btn .arrow {
@@ -420,31 +396,65 @@ textarea {
   transform: translateX(5px);
 }
 
+.btn:active {
+  transform: scale(0.97);
+}
+
 .btn-sm {
-  --arm: 10px;
-  --off: 5px;
-  --bw: 2.5px;
+  --solid: 8px;
   min-height: 42px;
-  padding: 0.5rem 1.2rem;
+  padding: 0.5rem 1.2rem 0.5rem calc(var(--solid) + 1rem);
   font-size: 0.95rem;
 }
 
 .btn-outline {
-  --off: 0px;
-  background: linear-gradient(var(--b), var(--b)) left / 0 100% no-repeat;
-  color: var(--ink);
+  --arm: 16px;
+  position: relative;
+  padding-inline: 2rem;
+  background: linear-gradient(var(--rose), var(--rose)) left / 0 100% no-repeat;
 }
 
-.btn-outline:hover,
-.btn-outline:active {
-  --bracket: var(--rose);
-  background-color: transparent;
-  background-size: 100% 100%;
-  color: var(--b-text);
+.btn-outline::before,
+.btn-outline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--arm);
+  border: 3px solid var(--ink);
+  transition: width 0.4s var(--ease), border-color 0.2s ease;
 }
 
-.btn:active {
-  transform: scale(0.97);
+.btn-outline::before {
+  left: 0;
+  border-right: 0;
+}
+
+.btn-outline::after {
+  right: 0;
+  border-left: 0;
+}
+
+.btn-outline:hover::before,
+.btn-outline:hover::after,
+.btn-outline:active::before,
+.btn-outline:active::after {
+  width: 50%;
+  border-color: var(--rose);
+}
+
+@keyframes bar-grow {
+  0%,
+  100% {
+    background-size: var(--solid) 100%, auto;
+    color: var(--ink);
+  }
+
+  35%,
+  65% {
+    background-size: 100% 100%, auto;
+    color: var(--white);
+  }
 }
 
 @keyframes bracket-breathe {
@@ -453,20 +463,20 @@ textarea {
     width: var(--arm);
   }
 
-  30%,
-  60% {
-    width: calc(50% + var(--off));
+  35%,
+  65% {
+    width: 50%;
   }
 }
 
 @media (hover: none) {
-  .btn.is-active::before,
-  .btn.is-active::after {
-    animation: bracket-breathe 4s var(--ease) 0.3s infinite;
+  .btn:not(.btn-outline).is-active {
+    animation: bar-grow 4s var(--ease) 0.4s infinite;
   }
 
-  .btn:active {
-    background-color: var(--rose-dark);
+  .btn-outline.is-active::before,
+  .btn-outline.is-active::after {
+    animation: bracket-breathe 4s var(--ease) 0.4s infinite;
   }
 }
 
@@ -1933,6 +1943,7 @@ a.chip:hover {
     scroll-behavior: auto;
   }
 
+  .btn,
   .btn::before,
   .btn::after {
     animation: none !important;
