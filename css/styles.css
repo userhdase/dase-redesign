@@ -200,57 +200,45 @@ textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 1.6rem;
   margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
 
 .nav-links a {
+  --c: var(--blue);
+  --c-soft: var(--blue-soft);
   position: relative;
   display: block;
   font-family: var(--font-head);
   font-weight: 600;
   font-size: 1rem;
   color: var(--ink);
-  padding: 0.35rem 0.75rem;
+  padding: 0.4rem 0;
 }
 
-.nav-links a::before,
 .nav-links a::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 7px;
-  border: 2px solid var(--slate);
-  opacity: 0;
-  transition: transform 0.35s var(--ease), opacity 0.2s ease, border-color 0.2s ease;
-}
-
-.nav-links a::before {
   left: 0;
-  border-right: 0;
-  transform: translateX(8px);
-}
-
-.nav-links a::after {
   right: 0;
-  border-left: 0;
-  transform: translateX(-8px);
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--c) 0 65%, var(--c-soft) 65%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
 }
 
-.nav-links a:hover::before,
 .nav-links a:hover::after,
-.nav-links a[aria-current="page"]::before,
 .nav-links a[aria-current="page"]::after {
-  opacity: 1;
-  transform: none;
+  transform: scaleX(1);
 }
 
-.nav-links a[aria-current="page"]::before,
-.nav-links a[aria-current="page"]::after {
-  border-color: var(--rose);
+.nav-links a[aria-current="page"] {
+  --c: var(--rose);
+  --c-soft: var(--rose-soft);
 }
 
 .nav-actions {
@@ -442,14 +430,14 @@ textarea {
 }
 
 .btn-outline {
-  --b: var(--ink);
-  --b-text: var(--surface);
   --off: 0px;
   background: linear-gradient(var(--b), var(--b)) left / 0 100% no-repeat;
   color: var(--ink);
 }
 
-.btn-outline:hover {
+.btn-outline:hover,
+.btn-outline:active {
+  --bracket: var(--rose);
   background-color: transparent;
   background-size: 100% 100%;
   color: var(--b-text);
@@ -472,8 +460,8 @@ textarea {
 }
 
 @media (hover: none) {
-  .btn:not(.btn-outline).is-active::before,
-  .btn:not(.btn-outline).is-active::after {
+  .btn.is-active::before,
+  .btn.is-active::after {
     animation: bracket-breathe 4s var(--ease) 0.3s infinite;
   }
 
@@ -1823,7 +1811,6 @@ a.chip:hover {
     font-size: 1.1rem;
   }
 
-  .nav.is-open .nav-links a::before,
   .nav.is-open .nav-links a::after {
     display: none;
   }

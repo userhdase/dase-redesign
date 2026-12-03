@@ -52,7 +52,7 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  const ctas = document.querySelectorAll(".btn:not(.btn-outline)");
+  const ctas = document.querySelectorAll(".btn");
   if ("IntersectionObserver" in window) {
     const ctaIo = new IntersectionObserver(
       (entries) => {
