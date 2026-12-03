@@ -1491,6 +1491,7 @@ a.chip:hover {
   grid-template-columns: 1.1fr 0.9fr;
   gap: 2rem;
   align-items: center;
+  padding-top: 2rem;
 }
 
 .cta-copy {
@@ -1512,9 +1513,8 @@ a.chip:hover {
 }
 
 .cta-img {
-  max-width: 500px;
+  max-width: 380px;
   justify-self: end;
-  margin-block: -4rem;
   transform: translateY(2.5%);
 }
 
@@ -1899,7 +1899,7 @@ a.chip:hover {
   .cta-img {
     justify-self: center;
     max-width: 340px;
-    margin-top: 0;
+    margin-bottom: -4rem;
   }
 
   .cta-copy {
