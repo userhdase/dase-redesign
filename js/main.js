@@ -1,7 +1,21 @@
 (function () {
+  const root = document.documentElement;
   const header = document.querySelector(".site-header");
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".nav-toggle");
+  const themeToggle = document.querySelector(".theme-toggle");
+
+  if (themeToggle) {
+    const sync = () => themeToggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    sync();
+    themeToggle.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", root.dataset.theme);
+      } catch (e) {}
+      sync();
+    });
+  }
 
   if (header) {
     const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);

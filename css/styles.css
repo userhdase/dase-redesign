@@ -18,6 +18,11 @@
   --muted: #6b7378;
   --line: #dde5ea;
   --white: #ffffff;
+  --surface: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --footer-bg: #1d1d1d;
+
+  color-scheme: light;
 
   --font-head: "Titillium Web", "Segoe UI", sans-serif;
   --font-body: "Roboto", "Segoe UI", sans-serif;
@@ -26,6 +31,37 @@
   --nav-h: 76px;
   --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --rose-soft: #3d2129;
+  --rose-tint: #2c1a20;
+  --blue-soft: #1d3840;
+  --mint-soft: #1b3329;
+  --steel-dark: #86c0cf;
+  --slate: #47565e;
+  --mist: #222a2e;
+  --paper: #151a1d;
+  --ink: #f1f4f5;
+  --text: #c7cfd3;
+  --muted: #94a0a6;
+  --line: #2a3338;
+  --surface: #0f1315;
+  --header-bg: rgba(15, 19, 21, 0.9);
+  --footer-bg: #0a0d0e;
+
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .clients-logos img {
+  mix-blend-mode: normal;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+[data-theme="dark"] a.chip:hover {
+  color: #111111;
 }
 
 *,
@@ -45,8 +81,9 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--text);
-  background: var(--white);
+  background: var(--surface);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 img {
@@ -93,7 +130,7 @@ textarea {
   z-index: 100;
   padding: 0.6rem 1rem;
   background: var(--ink);
-  color: var(--white);
+  color: var(--surface);
 }
 
 .skip-link:focus {
@@ -111,7 +148,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--header-bg);
   backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease;
@@ -209,6 +246,43 @@ textarea {
   background: var(--mist);
 }
 
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.3s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--slate);
+  background: var(--mist);
+}
+
+.theme-toggle:active {
+  transform: rotate(-20deg);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
 .nav-toggle {
   display: none;
   width: 44px;
@@ -297,7 +371,7 @@ textarea {
 .btn-outline:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--white);
+  color: var(--surface);
 }
 
 .btn .arrow {
@@ -629,7 +703,7 @@ textarea {
 /* ---------- Bracket frame (from the logo) ---------- */
 
 .frame {
-  --frame-bg: var(--white);
+  --frame-bg: var(--surface);
   --frame-w: 8px;
   position: relative;
   border: var(--frame-w) solid var(--slate);
@@ -761,7 +835,7 @@ textarea {
   align-content: start;
   gap: 0.9rem;
   padding: 2rem 1.75rem;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -960,7 +1034,7 @@ textarea {
   align-content: start;
   gap: 0.8rem;
   padding: 2rem 1.75rem;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 6px solid var(--c, var(--rose));
   border-radius: var(--radius);
@@ -1231,7 +1305,7 @@ a.chip:hover {
 .partner {
   padding: 2rem;
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   display: grid;
   gap: 0.6rem;
@@ -1313,7 +1387,7 @@ a.chip:hover {
   padding: 0.85rem 1rem;
   border: 1px solid var(--slate);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1399,7 +1473,7 @@ a.chip:hover {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: var(--ink);
+  background: var(--footer-bg);
   color: rgba(255, 255, 255, 0.72);
   padding: clamp(3.5rem, 6vw, 5rem) 0 2rem;
   font-size: 0.98rem;
@@ -1530,7 +1604,7 @@ a.chip:hover {
     gap: 0;
     margin: 0;
     padding: 0.5rem 1.5rem 1.5rem;
-    background: var(--white);
+    background: var(--surface);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 20px 30px rgba(0, 0, 0, 0.06);
   }

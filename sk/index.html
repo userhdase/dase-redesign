@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>(function(){var d=document.documentElement,t;d.classList.add("js");try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Preskočiť na obsah</a>
@@ -34,6 +34,7 @@
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
         <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Prepnúť tmavý režim" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
           <nav class="lang" aria-label="Jazyk">
             <a href="index.html" aria-current="true" lang="sk">SK</a>
             <a href="../en/index.html" lang="en">EN</a>
