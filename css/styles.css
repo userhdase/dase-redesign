@@ -571,6 +571,9 @@ textarea {
   --t1: var(--blue);
   --t2: var(--rose);
   --t3: var(--mint);
+  --s1: var(--blue-soft);
+  --s2: var(--rose-soft);
+  --s3: var(--mint-soft);
   position: relative;
 }
 
@@ -600,9 +603,9 @@ textarea {
   right: 0;
   height: calc(var(--edge-h) * 3);
   background:
-    linear-gradient(90deg, var(--edge) 0 85%, var(--t1) 85% 91%, transparent 91%) 0 0 / 100% var(--edge-h) no-repeat,
-    linear-gradient(90deg, var(--edge) 0 64%, var(--t2) 64% 70%, transparent 70%) 0 50% / 100% var(--edge-h) no-repeat,
-    linear-gradient(90deg, var(--edge) 0 38%, var(--t3) 38% 44%, transparent 44%) 0 100% / 100% var(--edge-h) no-repeat;
+    linear-gradient(90deg, var(--edge) 0 82%, var(--t1) 82% 87%, var(--s1) 87%, transparent 100%) 0 0 / 100% var(--edge-h) no-repeat,
+    linear-gradient(90deg, var(--edge) 0 62%, var(--t2) 62% 67%, var(--s2) 67%, transparent 82%) 0 50% / 100% var(--edge-h) no-repeat,
+    linear-gradient(90deg, var(--edge) 0 38%, var(--t3) 38% 43%, var(--s3) 43%, transparent 58%) 0 100% / 100% var(--edge-h) no-repeat;
   pointer-events: none;
 }
 
