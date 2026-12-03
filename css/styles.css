@@ -1652,8 +1652,10 @@ a.chip:hover {
 .site-footer::after {
   content: "DASE";
   position: absolute;
-  right: -0.04em;
+  left: 0;
+  right: 0;
   bottom: -0.17em;
+  text-align: center;
   font-family: var(--font-head);
   font-weight: 900;
   font-size: clamp(8rem, 24vw, 22rem);
