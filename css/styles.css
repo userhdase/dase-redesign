@@ -567,7 +567,10 @@ textarea {
 .section:not(.section-mist) + .section-mist,
 .section:not(.section-mist) + .cta {
   --edge: var(--surface);
-  --edge-h: clamp(10px, 1.2vw, 16px);
+  --edge-h: clamp(16px, 1.9vw, 26px);
+  --t1: var(--blue);
+  --t2: var(--rose);
+  --t3: var(--mint);
   position: relative;
 }
 
@@ -580,12 +583,16 @@ textarea {
   --edge: var(--paper);
 }
 
+.section:nth-child(even of .section)::before,
+.section:nth-child(odd of .section) + .cta::before {
+  transform: scaleX(-1);
+}
+
 .hero + section::before,
 .page-hero + section::before,
 .section-mist + section::before,
 .section:not(.section-mist) + .section-mist::before,
 .section:not(.section-mist) + .cta::before {
-  --tail: color-mix(in srgb, var(--edge) 45%, transparent);
   content: "";
   position: absolute;
   top: 0;
@@ -593,9 +600,9 @@ textarea {
   right: 0;
   height: calc(var(--edge-h) * 3);
   background:
-    linear-gradient(90deg, var(--edge) 0 85%, var(--tail) 85% 93%, transparent 93%) 0 0 / 100% var(--edge-h) no-repeat,
-    linear-gradient(90deg, var(--edge) 0 64%, var(--tail) 64% 74%, transparent 74%) 0 50% / 100% var(--edge-h) no-repeat,
-    linear-gradient(90deg, var(--edge) 0 38%, var(--tail) 38% 50%, transparent 50%) 0 100% / 100% var(--edge-h) no-repeat;
+    linear-gradient(90deg, var(--edge) 0 85%, var(--t1) 85% 91%, transparent 91%) 0 0 / 100% var(--edge-h) no-repeat,
+    linear-gradient(90deg, var(--edge) 0 64%, var(--t2) 64% 70%, transparent 70%) 0 50% / 100% var(--edge-h) no-repeat,
+    linear-gradient(90deg, var(--edge) 0 38%, var(--t3) 38% 44%, transparent 44%) 0 100% / 100% var(--edge-h) no-repeat;
   pointer-events: none;
 }
 
@@ -744,7 +751,7 @@ textarea {
 /* ---------- Clients ---------- */
 
 .clients {
-  padding: 4rem 0 2.75rem;
+  padding: calc(var(--edge-h, 0px) * 3 + 2rem) 0 2.75rem;
   border-bottom: 1px solid var(--line);
 }
 
