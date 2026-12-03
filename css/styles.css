@@ -607,6 +607,7 @@ textarea {
   top: 0;
   left: 0;
   right: 0;
+  z-index: 1;
   height: calc(var(--edge-h) * 3);
   background:
     linear-gradient(90deg, var(--edge) 0 82%, var(--t1) 82% 87%, var(--s1) 87%, var(--after) 100%) 0 0 / 100% var(--edge-h) no-repeat,
@@ -1511,10 +1512,10 @@ a.chip:hover {
 }
 
 .cta-img {
-  align-self: end;
-  max-width: 460px;
+  max-width: 500px;
   justify-self: end;
-  margin-bottom: -1px;
+  margin-block: -4rem;
+  transform: translateY(2.5%);
 }
 
 /* ---------- Contact ---------- */
@@ -1898,6 +1899,7 @@ a.chip:hover {
   .cta-img {
     justify-self: center;
     max-width: 340px;
+    margin-top: 0;
   }
 
   .cta-copy {
